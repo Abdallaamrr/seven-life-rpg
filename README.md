@@ -30,10 +30,10 @@ PowerShell users can use `$env:TEST_URL='http://localhost:4190'; npm.cmd test`. 
 
 ## Cloudflare
 
-Cloudflare Workers serves only the compiled files in `seven-dist`. With Wrangler installed and signed in, run `npm run deploy`. The configuration includes SPA fallback and static response headers. To deploy directly from GitHub using Workers Builds, connect this repository in the Cloudflare dashboard, select main, set the build command to `npm run build` and use `npx wrangler deploy` as the deploy command. Do not upload the source directory as site assets.
+Cloudflare serves seven-dist and sends /api/* to worker.mjs. Local play uses IndexedDB. Google accounts use separate Neon saves when enabled. Local games are never automatically imported.
 
-## Optional backend
+Set DATABASE_URL (pooled seven_app role on neondb), NEON_AUTH_URL and NEON_JWKS_URL with Wrangler secrets. Match ORIGIN and the connect-src host in public/_headers to your deployment. Configure the trusted origin and a dedicated Google client in Neon Auth before setting PRODUCTION_GOOGLE_READY to true in wrangler.jsonc. Run npm run deploy with Wrangler installed. Check /api/health for database access and active row security.
 
-The Node server and PostgreSQL migrations are separate from the public static edition. They are provided for development with a dedicated Neon project and managed Google sign-in. Keep all credentials on the server. No database or private planner snapshot is included. The server requires the non-owner role seven_app, DB neondb and managed Neon Auth. Review migration dependencies and permissions before use. Override VITE_STATIC_ONLY=false during the optional backend build. Set DATABASE_URL, NEON_AUTH_URL, NEON_JWKS_URL and ORIGIN via server environment variables and start with `npm start`. Do not enable public registration until provider configuration and security testing are complete.
+The local Node backend uses the same schema and server environment variables. Run npm start after building. Set VITE_STATIC_ONLY=true for a standalone static build. Keep credentials and private backups outside the repository.
 
-The development backend does not support uploading attachments, live multi-device subscriptions or queued offline cloud writes. External calendar sync, push and real-time collaboration are not included. See [photography credits](PHOTOS.md).
+Cloud saves require a connection. File uploads, offline cloud writes and live subscriptions are unavailable. See [photography credits](PHOTOS.md).

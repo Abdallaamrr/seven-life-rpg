@@ -1,4 +1,4 @@
-import { cloud, options, login, sync, identity, logout } from './cloud'
+import { cloud, options, login, sync, logout } from './cloud'
 import React, { useState } from 'react'
 import { uid, now, domain, pipelines, stages, initialize } from './engine'
 import {
@@ -112,14 +112,7 @@ export default function Welcome({ start, initial }) {
             <span className="eyebrow">Google verified</span>
             <h2>Choose your starting point</h2>
             <p>
-              For an existing private planner, leave this page open and have the
-              operator verify your account ID before import. Creating an empty
-              game blocks automatic import.
-            </p>
-            <p>
-              Account ID <code>{identity}</code>
-            </p>
-            <button onClick={() => location.reload()}>Check for import</button>{' '}
+              No cloud game was found for this account. If you already have a game, check which Google account you used. Your local game stays separate.</p>
             <button onClick={() => set(true)}>Start a new game</button>{' '}
             <button onClick={logout}>Sign out</button>
           </section>
@@ -162,7 +155,7 @@ export default function Welcome({ start, initial }) {
             {options.auth ? (
               <p>
                 <button onClick={login}>Continue with Google</button>　
-                <small>Development access</small>
+                <small>{t('Save to Neon across devices', 'احفظ تقدمك عبر الأجهزة مع Neon')}</small>
               </p>
             ) : (
               <p>
@@ -172,6 +165,7 @@ export default function Welcome({ start, initial }) {
                     'محفوظ على هذا الجهاز · لا حاجة إلى حساب',
                   )}
                 </small>
+                {options.pending && <><br/><small>{t('Google sign-in and cloud saves are awaiting setup.', 'تسجيل الدخول بحساب Google والحفظ السحابي قيد الإعداد.')}</small></>}
               </p>
             )}
           </section>
@@ -204,7 +198,7 @@ export default function Welcome({ start, initial }) {
                 start(s)
               } catch {
                 alert(
-                  'Unable to create a local save. Reload and check browser storage.',
+                  cloud ? 'Cloud save failed. Check your connection and try again.' : 'Unable to create a local save. Reload and check browser storage.',
                 )
               }
             }}
@@ -346,8 +340,8 @@ export default function Welcome({ start, initial }) {
         </h3>
         <p>
           {t(
-            'This site saves one local game per browser profile. Anyone using that profile can open it. Use a private profile and export a JSON backup in Settings before switching devices.',
-            'تُحفظ اللعبة محليًا ويمكن لكل من يستخدم ملف المتصفح فتحها. صدّر نسخة احتياطية من الإعدادات.',
+            'When available, Google sign-in opens a separate cloud game saved to Neon. This site saves one local game per browser profile. Anyone using that profile can open it. Use a private profile and export a JSON backup in Settings before switching devices.',
+            'عند توفر تسجيل الدخول بحساب Google تُحفظ لعبة منفصلة على Neon. تُحفظ اللعبة المحلية في المتصفح ويمكن لكل من يستخدم ملف المتصفح فتحها. صدّر نسخة احتياطية من الإعدادات.',
           )}
         </p>
       </section>

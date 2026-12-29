@@ -3245,7 +3245,8 @@ function validate(d) {
 const root = createRoot(document.getElementById('root')!)
 async function boot() {
   await connect()
-  let hosted = Boolean(options.auth) && location.pathname === '/app'
+  let hosted = location.pathname === '/app'
+  if (hosted && !options.auth) throw Error('Cloud access is unavailable. Your local game is separate.')
   let initial = hosted ? await openCloud() : await read()
   function start(s) {
     if (!hosted) history.replaceState(null, '', '/local')
@@ -3260,7 +3261,7 @@ boot().catch((err) =>
       <h2>Unable to open the game</h2>
       <p>{err.message}</p>
       <a href="/">Return home</a>{' '}
-      <button onClick={login}>Continue with Google</button>
+      {options.auth && <button onClick={login}>Continue with Google</button>}
     </main>,
   ),
 )

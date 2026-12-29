@@ -71,9 +71,9 @@ app.use('/api', async (req, res, next) => {
   }
 })
 app.use('/api', express.json({ limit: '2mb' }))
-app.get('/api/game', async (req, res) => res.json(await load(req.owner)))
+app.get('/api/game', async (req, res) => res.json(await load(req.owner, transaction)))
 app.post('/api/game', async (req, res) => {
-  let result = await apply(req.owner, req.body)
+  let result = await apply(req.owner, req.body, transaction)
   res.json(result)
   if (req.body.prefs.semantic) drain(req.owner)
 })
@@ -82,7 +82,7 @@ async function drain(owner) {
   if (running.has(owner)) return
   running.add(owner)
   try {
-    for (let i = 0; i < 20 && (await indexOne(owner)); i++) {}
+    for (let i = 0; i < 20 && (await indexOne(owner, transaction)); i++) {}
   } catch {
     console.warn('Indexing unavailable')
   } finally {

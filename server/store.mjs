@@ -1,6 +1,5 @@
 import { z } from 'zod'
 import { createHash, randomUUID } from 'node:crypto'
-import { transaction } from './config.mjs'
 const id = z.uuid()
 const record = z
   .object({
@@ -62,7 +61,7 @@ const vectorSource = (a) =>
     .normalize('NFKC')
     .trim()
     .slice(0, 5000)
-export async function load(owner, run = transaction) {
+export async function load(owner, run) {
   return run(owner, async (c) => {
     let player = (
       await c.query(
@@ -102,7 +101,7 @@ export async function load(owner, run = transaction) {
     }
   })
 }
-export async function apply(owner, payload, run = transaction) {
+export async function apply(owner, payload, run) {
   let { op, rev, prefs: p, put, remove, adjust, action } = change.parse(payload)
   if (p.image || put.some((x) => x.file || x.image))
     fail('Cloud attachments are disabled until object storage is configured.')
@@ -368,7 +367,7 @@ export async function embed(text) {
     .parse((await res.json()).data[0].embedding)
   return JSON.stringify(v)
 }
-export async function indexOne(owner) {
+export async function indexOne(owner, transaction) {
   let item = await transaction(
     owner,
     async (c) =>

@@ -1,6 +1,30 @@
 {
-  "name":"seven-life-rpg",
-  "compatibility_date":"2026-01-01",
-  "workers_dev":true,
-  "assets":{"directory":"./seven-dist","not_found_handling":"single-page-application"}
+  "name": "seven-life-rpg",
+  "compatibility_date": "2026-01-01",
+  "workers_dev": true,
+  "assets": {
+    "directory": "./seven-dist",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": [
+      "/api/*"
+    ]
+  },
+  "main": "worker.mjs",
+  "compatibility_flags": [
+    "nodejs_compat"
+  ],
+  "vars": {
+    "ORIGIN": "https://seven-life-rpg.invitra00.workers.dev",
+    "PRODUCTION_GOOGLE_READY": "false"
+  },
+  "ratelimits": [
+    {
+      "name": "API_LIMIT",
+      "namespace_id": "1707",
+      "simple": {
+        "limit": 120,
+        "period": 60
+      }
+    }
+  ]
 }
