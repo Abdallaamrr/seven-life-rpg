@@ -2057,6 +2057,7 @@ function App({ initial }: { initial: State }) {
           <p>
             Local-only profile. Anyone with access to this browser profile can
             open it.
+            {import.meta.env.VITE_STATIC_ONLY !== 'true' && <> <button onClick={login}>Continue with Google</button> Your cloud game opens separately.</>}
           </p>
         )}
         <p>
@@ -3261,7 +3262,7 @@ boot().catch((err) =>
       <h2>Unable to open the game</h2>
       <p>{err.message}</p>
       <a href="/">Return home</a>{' '}
-      {options.auth && <button onClick={login}>Continue with Google</button>}
+      {import.meta.env.VITE_STATIC_ONLY !== 'true' && <button onClick={login}>Continue with Google</button>}
     </main>,
   ),
 )

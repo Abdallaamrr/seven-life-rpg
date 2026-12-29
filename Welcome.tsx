@@ -132,6 +132,14 @@ export default function Welcome({ start, initial }) {
                 'حوّل أهدافك إلى عوالم ومهامك إلى مغامرات وإنجازاتك إلى كون ينمو معك.',
               )}
             </p>
+            {import.meta.env.VITE_STATIC_ONLY !== 'true' && (
+              <div className="cloudEntry">
+                <button onClick={login}>{t('Continue with Google', 'المتابعة باستخدام Google')}</button>
+                <small>{options.auth
+                  ? t('Open your cloud game on any device', 'افتح لعبتك السحابية من أي جهاز')
+                  : t('Cloud unavailable · Select Google to retry', 'تعذّر الاتصال بالسحابة · اضغط لإعادة المحاولة')}</small>
+              </div>
+            )}
             <div className="line">
               <button
                 className="primary"
@@ -152,22 +160,7 @@ export default function Welcome({ start, initial }) {
                 {t('Explore the Game', 'اكتشف اللعبة')}
               </button>
             </div>
-            {options.auth ? (
-              <p>
-                <button onClick={login}>{t('Continue with Google', 'المتابعة باستخدام Google')}</button>　
-                <small>{t('Save to Neon across devices', 'احفظ تقدمك عبر الأجهزة مع Neon')}</small>
-              </p>
-            ) : (
-              <p>
-                <small>
-                  {t(
-                    'Saved on this device · No account required',
-                    'محفوظ على هذا الجهاز · لا حاجة إلى حساب',
-                  )}
-                </small>
-                {options.pending && <><br/><small>{t('Google sign-in and cloud saves are awaiting setup.', 'تسجيل الدخول بحساب Google والحفظ السحابي قيد الإعداد.')}</small></>}
-              </p>
-            )}
+            <p><small>{t('Local play saves on this device only.','اللعب المحلي يحفظ على هذا الجهاز فقط.')}</small></p>
           </section>
         ) : (
           <form

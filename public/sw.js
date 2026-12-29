@@ -1,4 +1,4 @@
-const name = 'seven-static-4'
+const name = 'seven-static-5'
 self.addEventListener('install', (event) =>
   event.waitUntil(
     (async () => {

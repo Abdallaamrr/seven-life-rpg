@@ -1497,3 +1497,8 @@ button,
     letter-spacing: 1px;
   }
 }
+
+.cloudEntry {display:flex;align-items:center;flex-wrap:wrap;gap:10px 16px;margin:0 0 18px}
+.cloudEntry button {background:#fff;color:#242338;border:1px solid #e4dfef;font-weight:650;padding:14px 20px}
+.cloudEntry button:hover {background:#ebe6ff;color:#1a152c}
+.cloudEntry small {color:#c7bfd9}

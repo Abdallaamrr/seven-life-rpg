@@ -7,7 +7,7 @@ export let cloud = false,
 export async function connect() {
   if (!navigator.onLine || import.meta.env.VITE_STATIC_ONLY === 'true') return
   try {
-    options = await (await fetch('/api/config', { cache: 'no-store' })).json()
+    options = await (await fetch('/api/config', { cache: 'no-store', signal: AbortSignal.timeout(6500) })).json()
   } catch {
     options = {}
   }
@@ -23,6 +23,8 @@ async function client() {
   return auth
 }
 export async function login() {
+  if (!options.auth) await connect()
+  if (!options.auth) return alert("Cannot reach SEVEN cloud. Check your connection and try again. Your local game is unchanged.")
   try {
     let result = await (
       await client()
