@@ -1,0 +1,16 @@
+node_modules/
+seven-dist/
+dist/
+.wrangler/
+.env
+.env.*
+!.env.example
+.dev.vars*
+*.log
+*.dpapi
+*.zip
+*.bak
+private/
+previews/
+progress*.json
+!.env.production

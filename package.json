@@ -1,0 +1,52 @@
+{
+  "name": "seven",
+  "version": "1.0.0",
+  "description": "Local-first life RPG and campaign planner",
+  "scripts": {
+    "test": "node verify.mjs",
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build --outDir seven-dist && node assets.mjs",
+    "preview": "vite preview --outDir seven-dist",
+    "start": "node server/index.mjs",
+    "test:db": "node server/isolation.mjs && node server/integration.mjs",
+    "deploy": "npm run build && wrangler deploy"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@fontsource/cinzel": "^6.0.0",
+    "@fontsource/inter": "^6.0.1",
+    "@neondatabase/auth": "^0.8.0-beta",
+    "@types/papaparse": "^5.5.3",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@types/three": "^0.188.0",
+    "cookie-parser": "^1.4.7",
+    "express": "^5.3.0",
+    "express-rate-limit": "^8.7.6",
+    "helmet": "^9.0.0",
+    "idb": "^8.0.4",
+    "jose": "^6.3.1",
+    "lucide-react": "^1.96.0",
+    "luxon": "^3.7.2",
+    "openid-client": "^6.9.1",
+    "papaparse": "^5.7.2",
+    "pg": "^8.23.1",
+    "playwright": "^1.66.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "sharp": "^0.35.6",
+    "three": "^0.188.0",
+    "typescript": "^7.1.2",
+    "vite": "^6.4.6",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "prettier": "^3.10.3"
+  },
+  "private": true,
+  "overrides": {
+    "domutils": "4.1.2"
+  }
+}
