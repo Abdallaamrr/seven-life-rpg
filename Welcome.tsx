@@ -100,7 +100,7 @@ export default function Welcome({ start, initial }) {
       <div className="welcomeNav">
         <b>♢　SEVEN</b>
         <a href="#guide">{t('How it works', 'طريقة اللعب')}</a>
-        <a href="#privacy">{t('Privacy', 'الخصوصية')}</a>
+        <a href="/privacy">{t('Privacy', 'الخصوصية')}</a>
         <button onClick={() => A(!ar)}>
           <Globe size={16} />
           {ar ? 'English' : 'العربية'}
@@ -154,7 +154,7 @@ export default function Welcome({ start, initial }) {
             </div>
             {options.auth ? (
               <p>
-                <button onClick={login}>Continue with Google</button>　
+                <button onClick={login}>{t('Continue with Google', 'المتابعة باستخدام Google')}</button>　
                 <small>{t('Save to Neon across devices', 'احفظ تقدمك عبر الأجهزة مع Neon')}</small>
               </p>
             ) : (
@@ -340,7 +340,7 @@ export default function Welcome({ start, initial }) {
         </h3>
         <p>
           {t(
-            'When available, Google sign-in opens a separate cloud game saved to Neon. This site saves one local game per browser profile. Anyone using that profile can open it. Use a private profile and export a JSON backup in Settings before switching devices.',
+            'Google sign-in opens a separate cloud game saved to Neon. This site saves one local game per browser profile. Anyone using that profile can open it. Use a private profile and export a JSON backup in Settings before switching devices.',
             'عند توفر تسجيل الدخول بحساب Google تُحفظ لعبة منفصلة على Neon. تُحفظ اللعبة المحلية في المتصفح ويمكن لكل من يستخدم ملف المتصفح فتحها. صدّر نسخة احتياطية من الإعدادات.',
           )}
         </p>

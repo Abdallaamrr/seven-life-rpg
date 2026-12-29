@@ -15,7 +15,7 @@
   ],
   "vars": {
     "ORIGIN": "https://seven-life-rpg.invitra00.workers.dev",
-    "PRODUCTION_GOOGLE_READY": "false"
+    "PRODUCTION_GOOGLE_READY": "true"
   },
   "ratelimits": [
     {
